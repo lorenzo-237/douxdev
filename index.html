@@ -3,162 +3,197 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Le dev doux — liens</title>
-<meta name="theme-color" content="#FF8FA6">
+<title>le.douxdev — liens</title>
+<meta name="description" content="Je crée des applis simples et utiles, et je montre comment.">
+<meta name="theme-color" content="#f4f2ed">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- Seules les polices du thème affiché sont téléchargées par le navigateur -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=Permanent+Marker&family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 
 <script>
 /* ==========================================================
    ✦ À MODIFIER ICI ✦  (tout le reste se met à jour tout seul)
    ========================================================== */
 const CONFIG = {
-  nom: "Le dev doux",
-  accroche: "Petites applis faites maison,\nservies avec douceur.",
+  // Thème affiché à l'arrivée. Pour une nouvelle DA : ajoute un bloc
+  // body[data-theme="…"] dans le CSS + une entrée dans `themes`, puis change ce nom.
+  themeParDefaut: "tableau",
 
-  // Parfum affiché à la première visite : "fraise" ou "vanille"
-  parfumParDefaut: "fraise",
-
-  // Une photo par parfum (chemin relatif à ce fichier, ou une URL).
-  // Si la photo est introuvable, un petit cornet s'affiche à la place.
-  photos: {
-    fraise:  { src: "photos/fraise.jpg",  alt: "Ma photo, version fraise" },
-    vanille: { src: "photos/vanille.jpg", alt: "Ma photo, version vanille" }
+  // Contenu propre à chaque thème. « fraise » = le thème caché derrière l'icône.
+  themes: {
+    tableau: {
+      couleur: "#f4f2ed",                       // barre du navigateur sur mobile
+      avatar: { initiales: "dd" },
+      etiquette: "build in public",
+      accroche: "Je crée des applis simples et utiles,\net je montre comment."
+    },
+    fraise: {
+      couleur: "#FF8FA6",
+      avatar: { photo: "photos/fraise.jpg", alt: "Lorenzo, le dev doux" },
+      etiquette: "version fraise",
+      accroche: "Petites applis faites maison,\nservies avec douceur."
+    }
   },
 
-  // Tes liens, dans l'ordre. Les numéros N°01, N°02… sont automatiques.
-  // Laisse url vide ("") pour une carte « bientôt » en pointillés.
+  // Tes liens, dans l'ordre. Le premier avec phare: true est mis en avant (un seul).
+  // icone : 2-3 lettres (ex. "WB") ou "grille", "code", "mail".
+  // url vide ("") → carte « bientôt » en pointillés.
   liens: [
-    { titre: "Whiteboard",           description: "Suivre tes séances de sport",    url: "https://wb.douxdev.fr?ref=liens" },
-    { titre: "La carte des parfums", description: "Tout le glacier sur douxdev.fr", url: "portfolio.html" },
-    { titre: "GitHub",               description: "Le code, côté cuisine",          url: "https://github.com/lorenzo-237" },
-    { titre: "Un petit mot ?",       description: "Idées, questions ou bugs",       url: "mailto:lorenzo.softdev@gmail.com" },
-    { titre: "Parfum surprise",      description: "Encore au congélateur…",         url: "" }
+    { titre: "White Board Training", description: "Ton carnet de muscu, gratuit et sans store", url: "https://wb.douxdev.fr?ref=liens", icone: "WB", phare: true },
+    { titre: "Mes applis",           description: "Tout ce que je construis",          url: "portfolio.html",                  icone: "grille" },
+    { titre: "GitHub",               description: "Le code, en public",                url: "https://github.com/lorenzo-237",  icone: "code" },
+    { titre: "Me contacter",         description: "Une idée d'appli, une question\u00a0?", url: "mailto:lorenzo.softdev@gmail.com", icone: "mail" },
+    { titre: "Prochaine appli",      description: "En cours de dev",                   url: "",                                icone: "?" }
   ]
 };
 /* ========================================================== */
 </script>
 
 <style>
-/* ---------- Couleurs des parfums ---------- */
-body[data-parfum="fraise"] {
-  --fond: #FFF1EE;  --carte: #FFFFFF;  --encre: #4A2230;
-  --accent: #FF8FA6; --sur-accent: #4A2230; --doux: #FFD9E0;
+/* ---------- Thème principal : le.douxdev (tableau blanc) ---------- */
+body[data-theme="tableau"] {
+  --fond: #f4f2ed; --pois: #d9d5cc; --carte: #ffffff;
+  --encre: #1b1b1f; --encre-douce: #555555;
+  --accent: #d62f2f;          /* rouge feutre : un seul mot souligné */
+  --lien: #1f4fbf;            /* bleu feutre */
+  --phare-fond: #1b1b1f; --phare-texte: #f4f2ed; --phare-ombre: #d62f2f;
+  --trait: 3px; --rayon: 20px; --ombre: 6px; --ombre-lien: 5px;
+  --font-titre: "Space Grotesk", system-ui, sans-serif;
+  --font-texte: Inter, system-ui, sans-serif;
+  --font-feutre: "Permanent Marker", cursive;
+  --titre-espacement: -1px;
 }
-body[data-parfum="vanille"] {
-  --fond: #FFF8E6;  --carte: #FFFFFF;  --encre: #3D2B12;
-  --accent: #F4C95D; --sur-accent: #3D2B12; --doux: #FCEBC0;
+/* ---------- Thème fraise (caché derrière l'icône) ---------- */
+body[data-theme="fraise"] {
+  --fond: #FFF1EE; --pois: #FFD9E0; --carte: #ffffff;
+  --encre: #4A2230; --encre-douce: #7a4a58;
+  --accent: #FF8FA6;
+  --lien: #c2185b;
+  --phare-fond: #FF8FA6; --phare-texte: #4A2230; --phare-ombre: #4A2230;
+  --trait: 2px; --rayon: 18px; --ombre: 4px; --ombre-lien: 4px;
+  --font-titre: "Fredoka", "Nunito", sans-serif;
+  --font-texte: "Nunito", system-ui, sans-serif;
+  --font-feutre: "Fredoka", sans-serif;
+  --titre-espacement: 0;
 }
 
 /* ---------- Base ---------- */
 * { box-sizing: border-box; }
 body {
   margin: 0; min-height: 100vh;
-  background: var(--fond); color: var(--encre);
-  font-family: "Nunito", system-ui, sans-serif;
-  transition: background-color .5s ease, color .5s ease;
+  background-color: var(--fond);
+  background-image: radial-gradient(var(--pois) 2px, transparent 2px);
+  background-size: 28px 28px;
+  color: var(--encre); font: 400 16px/1.5 var(--font-texte);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .4s ease, color .4s ease;
 }
-.titre-font { font-family: "Fredoka", "Nunito", sans-serif; font-weight: 600; }
 
-/* ---------- Bandeau qui défile ---------- */
+/* ---------- Bandeau (fraise seulement) ---------- */
 .bandeau {
-  background: var(--accent); color: var(--sur-accent);
-  height: 36px; overflow: hidden; display: flex; align-items: center;
-  font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 2px;
-  transition: background-color .5s ease;
+  display: none; height: 34px; overflow: hidden; align-items: center;
+  background: var(--accent); color: var(--encre);
+  font: 600 13px var(--font-titre); letter-spacing: 2px;
 }
+body[data-theme="fraise"] .bandeau { display: flex; }
 .defile { display: flex; white-space: nowrap; animation: defile 22s linear infinite; }
 .defile span { padding-right: 12px; }
 @keyframes defile { to { transform: translateX(-50%); } }
 
+/* ---------- Bouton fraise (discret) ---------- */
+.bascule {
+  position: fixed; top: 12px; right: 12px; z-index: 10;
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: 999px;
+  background: transparent; color: var(--encre); cursor: pointer;
+  display: grid; place-items: center;
+  opacity: .45; transition: opacity .2s, transform .2s, background-color .2s;
+}
+.bascule:hover { opacity: 1; transform: rotate(-8deg); }
+.bascule:focus-visible { opacity: 1; outline: 3px solid var(--lien); outline-offset: 2px; }
+.bascule .fruit { fill: none; transition: fill .3s; }
+.bascule[aria-pressed="true"] { opacity: 1; top: 46px; }
+.bascule[aria-pressed="true"] .fruit { fill: var(--accent); }
+
 /* ---------- Page ---------- */
 main {
-  max-width: 440px; margin: 0 auto; padding: 24px 22px 32px;
-  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  max-width: 480px; margin: 0 auto; padding: 56px 20px 40px;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
 }
 
-/* ---------- Le switch boule de glace ---------- */
-.switch {
-  position: relative; width: 132px; height: 48px; padding: 0;
-  border: 2px solid var(--encre); border-radius: 999px;
-  background: var(--carte); color: var(--encre); cursor: pointer;
-  box-shadow: 3px 3px 0 var(--encre);
-  font: 600 12px "Fredoka", sans-serif; letter-spacing: 1px;
-  display: grid; grid-template-columns: 1fr 1fr; align-items: center;
-}
-.switch:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.switch .label { position: relative; z-index: 1; text-align: center; transition: opacity .3s; }
-.boule {
-  position: absolute; top: 4px; left: 4px; width: 58px; height: 36px;
-  border-radius: 999px; background: var(--accent);
-  transition: transform .55s cubic-bezier(.68,-0.55,.27,1.55), background-color .5s;
-}
-body[data-parfum="vanille"] .boule { transform: translateX(66px); }
-.switch .pepites { position: absolute; inset: 0; pointer-events: none; }
-.pepite {
-  position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; border-radius: 3px;
-  animation: pepite .7s ease-out forwards;
-}
-@keyframes pepite {
-  from { transform: translate(-50%,-50%) rotate(0); opacity: 1; }
-  to   { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--r)); opacity: 0; }
-}
-
-/* ---------- Photo qui se retourne ---------- */
-.avatar { width: 112px; height: 112px; perspective: 600px; }
+/* ---------- Avatar qui se retourne ---------- */
+.avatar { width: 112px; height: 112px; perspective: 600px; margin-bottom: 20px; }
 .avatar-inner {
   position: relative; width: 100%; height: 100%;
-  transform-style: preserve-3d; transition: transform .7s cubic-bezier(.5,1.6,.5,1);
+  transform-style: preserve-3d; transition: transform .7s cubic-bezier(.5,1.5,.5,1);
 }
-body[data-parfum="vanille"] .avatar-inner { transform: rotateY(180deg); }
+body[data-theme="fraise"] .avatar-inner { transform: rotateY(180deg); }
 .face {
   position: absolute; inset: 0; border-radius: 50%; overflow: hidden;
-  border: 2px solid var(--encre); background: var(--doux);
+  border: var(--trait) solid var(--encre); background: var(--carte);
+  box-shadow: var(--ombre) var(--ombre) 0 var(--encre);
   backface-visibility: hidden; -webkit-backface-visibility: hidden;
   display: flex; align-items: center; justify-content: center;
+  font: 700 46px/1 var(--font-titre); letter-spacing: -2px; color: var(--encre);
 }
-.face.dos { transform: rotateY(180deg); }
+.face.dos { transform: rotateY(180deg); background: var(--accent); }
 .face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- Textes ---------- */
-h1 { margin: 0; font-size: 34px; line-height: 1.1; }
-.accroche { margin: 0; font-size: 15px; text-align: center; line-height: 1.4; white-space: pre-line; opacity: .85; }
-.pastille {
-  border: 2px dashed var(--encre); border-radius: 999px; padding: 6px 14px;
-  font: 500 12px "Fredoka", sans-serif; letter-spacing: 1.5px;
+.etiquette {
+  font: 400 20px/1 var(--font-feutre); color: var(--lien);
+  transform: rotate(-2deg); margin-bottom: 8px;
+}
+h1 {
+  margin: 0 0 10px; font: 700 36px/1.1 var(--font-titre);
+  letter-spacing: var(--titre-espacement);
+}
+h1 .mot { background: linear-gradient(transparent 82%, var(--accent) 82%); }
+.accroche {
+  margin: 0; max-width: 34ch; font-size: 17px; line-height: 1.5;
+  color: var(--encre-douce); white-space: pre-line;
 }
 
-/* ---------- Liens ---------- */
-nav { width: 100%; display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+/* ---------- Liens (composant LienCarte) ---------- */
+nav { width: 100%; display: flex; flex-direction: column; gap: 16px; margin-top: 32px; text-align: left; }
 .lien {
-  display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 16px;
+  display: flex; align-items: center; gap: 16px; min-height: 44px; padding: 16px 18px;
   background: var(--carte); color: var(--encre); text-decoration: none;
-  border: 2px solid var(--encre); border-radius: 18px; box-shadow: 4px 4px 0 var(--encre);
-  transition: transform .15s ease, box-shadow .15s ease, background-color .5s;
+  border: var(--trait) solid var(--encre); border-radius: var(--rayon);
+  box-shadow: var(--ombre-lien) var(--ombre-lien) 0 var(--encre);
+  transition: transform .15s ease, box-shadow .15s ease, background-color .4s, color .4s;
 }
-a.lien:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--encre); }
-a.lien:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--encre); }
-a.lien:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.lien.bientot { background: transparent; border-style: dashed; box-shadow: none; opacity: .75; }
-.num {
-  flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%;
-  background: var(--accent); color: var(--sur-accent);
+.lien.phare { background: var(--phare-fond); color: var(--phare-texte); box-shadow: var(--ombre-lien) var(--ombre-lien) 0 var(--phare-ombre); }
+a.lien:hover { transform: translate(-2px,-2px); box-shadow: calc(var(--ombre-lien) + 2px) calc(var(--ombre-lien) + 2px) 0 var(--encre); }
+a.lien.phare:hover { box-shadow: calc(var(--ombre-lien) + 2px) calc(var(--ombre-lien) + 2px) 0 var(--phare-ombre); }
+a.lien:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--encre); }
+a.lien:focus-visible { outline: 3px solid var(--lien); outline-offset: 3px; }
+.lien.bientot { background: transparent; border-style: dashed; box-shadow: none; color: var(--encre-douce); }
+
+.ic {
+  flex: none; width: 52px; height: 52px; border-radius: 14px;
   display: flex; align-items: center; justify-content: center;
-  font: 600 13px "Fredoka", sans-serif; transition: background-color .5s;
+  background: var(--fond); color: var(--encre);
+  border: 2px solid var(--encre);
+  font: 400 21px/1 var(--font-feutre);
 }
-.bientot .num { background: transparent; border: 2px dashed var(--encre); }
-.textes { flex-grow: 1; display: flex; flex-direction: column; gap: 2px; }
-.textes strong { font: 600 17px "Fredoka", sans-serif; }
-.textes span { font-size: 13px; opacity: .8; }
+.phare .ic { border-color: transparent; }
+body[data-theme="fraise"] .phare .ic { background: var(--carte); }
+.bientot .ic { border-style: dashed; background: transparent; color: inherit; }
+.textes { flex: 1; min-width: 0; }
+.textes strong { display: block; font: 700 19px/1.2 var(--font-titre); }
+.textes span { display: block; margin-top: 3px; font-size: 14px; line-height: 1.35; opacity: .8; }
+.fleche { flex: none; }
 
-/* petit « boing » des cartes au changement de parfum */
+/* petit « boing » des cartes à l'arrivée du thème fraise */
 .boing .lien { animation: boing .5s ease both; }
-@keyframes boing {
-  30% { transform: scale(1.04, .94); } 60% { transform: scale(.97, 1.03); } 100% { transform: none; }
-}
+@keyframes boing { 30% { transform: scale(1.03,.95); } 60% { transform: scale(.98,1.02); } 100% { transform: none; } }
 
-footer { margin-top: 18px; font: 500 12px "Fredoka", sans-serif; letter-spacing: 2px; opacity: .85; text-align: center; }
+footer {
+  margin-top: 40px; font: 600 12px/1.4 var(--font-texte); letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--encre-douce);
+}
+footer a { color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -166,126 +201,111 @@ footer { margin-top: 18px; font: 500 12px "Fredoka", sans-serif; letter-spacing:
 </style>
 </head>
 
-<body data-parfum="fraise">
+<body data-theme="tableau">
   <div class="bandeau" aria-hidden="true">
     <div class="defile">
-      <span>FRAISE ✦ VANILLE ✦ CHOCOLAT ✦ JAVASCRIPT ✦ PYTHON ✦ CHANTILLY ✦ WINDEV ✦</span>
-      <span>FRAISE ✦ VANILLE ✦ CHOCOLAT ✦ JAVASCRIPT ✦ PYTHON ✦ CHANTILLY ✦ WINDEV ✦</span>
+      <span>FRAISE ✦ CHANTILLY ✦ JAVASCRIPT ✦ PYTHON ✦ SUCRE ✦ WINDEV ✦ FRAISE ✦ CHANTILLY ✦</span>
+      <span>FRAISE ✦ CHANTILLY ✦ JAVASCRIPT ✦ PYTHON ✦ SUCRE ✦ WINDEV ✦ FRAISE ✦ CHANTILLY ✦</span>
     </div>
   </div>
 
-  <main>
-    <button class="switch" id="switch" type="button" role="switch" aria-checked="false" aria-label="Parfum vanille">
-      <span class="boule" aria-hidden="true"></span>
-      <span class="label">FRAISE</span>
-      <span class="label">VANILLE</span>
-      <span class="pepites" aria-hidden="true"></span>
-    </button>
+  <button class="bascule" id="bascule" type="button" aria-pressed="false" aria-label="Thème fraise" title="Thème fraise">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path class="fruit" d="M12 21c-4 0-7-4.5-7-9 0-2.5 2-4 4-4 1.2 0 2.2.5 3 1 .8-.5 1.8-1 3-1 2 0 4 1.5 4 4 0 4.5-3 9-7 9z"/>
+      <path d="M8.5 8.2 7 5.5l3 1L12 3.5l2 3 3-1-1.5 2.7"/>
+      <path d="M10 13h.01M14 13h.01M12 16.5h.01" stroke-width="2.4"/>
+    </svg>
+  </button>
 
+  <main>
     <div class="avatar">
       <div class="avatar-inner">
-        <div class="face" data-face="fraise"></div>
-        <div class="face dos" data-face="vanille"></div>
+        <div class="face" data-face="principal"></div>
+        <div class="face dos" data-face="fraise"></div>
       </div>
     </div>
 
-    <h1 class="titre-font" id="nom"></h1>
+    <div class="etiquette" id="etiquette"></div>
+    <h1>le.<span class="mot">douxdev</span></h1>
     <p class="accroche" id="accroche"></p>
-    <div class="pastille">PARFUM DU JOUR : <span id="parfum-nom">FRAISE</span></div>
 
     <nav id="liens" aria-label="Mes liens"></nav>
 
-    <footer>SUCRE 100 % · TOTAL ∞ · SANS DATE LIMITE</footer>
+    <footer>Fait main, en solo · <a href="https://douxdev.fr">douxdev.fr</a></footer>
   </main>
 
 <script>
 (function () {
-  const PARFUMS = ["fraise", "vanille"];
-  const COULEURS_PEPITES = ["#FF8FA6", "#F4C95D", "#9FE2C5", "#8FC7FF", "#4A2230"];
-  const CORNET = '<svg width="56" height="56" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 22a10 10 0 0 1 20 0"/><path d="M12 22h24"/><path d="M14 22l10 22 10-22"/><path d="M19 30l9-4M21 36l7-3"/><circle cx="24" cy="9" r="3"/></svg>';
+  const principal = CONFIG.themeParDefaut;
+  const ICONES = {
+    grille: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>',
+    code:   '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/>',
+    mail:   '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>'
+  };
+  const svg = function (chemins, taille) {
+    return '<svg width="' + taille + '" height="' + taille + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + chemins + '</svg>';
+  };
 
-  // Textes
-  document.getElementById("nom").textContent = CONFIG.nom;
-  document.getElementById("accroche").textContent = CONFIG.accroche;
-  document.title = CONFIG.nom + " — liens";
-
-  // Photos (cornet si l'image ne charge pas)
-  document.querySelectorAll(".face").forEach(function (face) {
-    const p = CONFIG.photos[face.dataset.face];
-    face.innerHTML = CORNET;
-    if (p && p.src) {
+  // Avatars : face avant = thème principal, dos = fraise
+  [["principal", CONFIG.themes[principal]], ["fraise", CONFIG.themes.fraise]].forEach(function (paire) {
+    const face = document.querySelector('[data-face="' + paire[0] + '"]');
+    const a = (paire[1] && paire[1].avatar) || {};
+    face.textContent = a.initiales || "dd";
+    if (a.photo) {
       const img = new Image();
-      img.alt = p.alt || "";
-      img.onerror = function () { img.remove(); };
-      img.src = p.src;
+      img.alt = a.alt || "";
+      img.onerror = function () { img.remove(); };   // initiales si la photo manque
+      img.src = a.photo;
       face.appendChild(img);
     }
   });
 
   // Liens
   const nav = document.getElementById("liens");
-  CONFIG.liens.forEach(function (l, i) {
+  CONFIG.liens.forEach(function (l) {
     const el = document.createElement(l.url ? "a" : "div");
-    el.className = "lien" + (l.url ? "" : " bientot");
+    el.className = "lien" + (l.url ? "" : " bientot") + (l.phare ? " phare" : "");
     if (l.url) {
       el.href = l.url;
       if (/^https?:/.test(l.url)) { el.target = "_blank"; el.rel = "noopener"; }
     }
-    const num = document.createElement("span");
-    num.className = "num";
-    num.textContent = "N°" + String(i + 1).padStart(2, "0");
+    const ic = document.createElement("span");
+    ic.className = "ic";
+    if (ICONES[l.icone]) ic.innerHTML = svg(ICONES[l.icone], 24);
+    else ic.textContent = l.icone || l.titre.slice(0, 2);
     const textes = document.createElement("span");
     textes.className = "textes";
     const t = document.createElement("strong"); t.textContent = l.titre;
     const d = document.createElement("span");   d.textContent = l.description;
     textes.append(t, d);
-    el.append(num, textes);
-    if (l.url) el.insertAdjacentHTML("beforeend", '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
+    el.append(ic, textes);
+    if (l.url) el.insertAdjacentHTML("beforeend", '<span class="fleche">' + svg('<path d="M7 17L17 7M9 7h8v8"/>', 20) + "</span>");
     nav.appendChild(el);
   });
 
-  // Parfum : ?parfum=vanille dans l'URL > dernier choix > défaut
-  function lireChoix() {
-    const q = new URLSearchParams(location.search).get("parfum");
-    if (PARFUMS.includes(q)) return q;
-    try { const s = localStorage.getItem("parfum"); if (PARFUMS.includes(s)) return s; } catch (e) {}
-    return PARFUMS.includes(CONFIG.parfumParDefaut) ? CONFIG.parfumParDefaut : "fraise";
-  }
-
-  const btn = document.getElementById("switch");
-  function appliquer(parfum) {
-    document.body.dataset.parfum = parfum;
-    btn.setAttribute("aria-checked", parfum === "vanille" ? "true" : "false");
-    document.getElementById("parfum-nom").textContent = parfum.toUpperCase();
-    document.querySelector('meta[name="theme-color"]').content = parfum === "vanille" ? "#F4C95D" : "#FF8FA6";
-  }
-
-  function pepites() {
-    const zone = btn.querySelector(".pepites");
-    for (let i = 0; i < 14; i++) {
-      const p = document.createElement("span");
-      const angle = Math.random() * Math.PI * 2, dist = 40 + Math.random() * 40;
-      p.className = "pepite";
-      p.style.background = COULEURS_PEPITES[i % COULEURS_PEPITES.length];
-      p.style.setProperty("--dx", Math.cos(angle) * dist + "px");
-      p.style.setProperty("--dy", Math.sin(angle) * dist + "px");
-      p.style.setProperty("--r", Math.round(Math.random() * 360) + "deg");
-      zone.appendChild(p);
-      setTimeout(function () { p.remove(); }, 750);
-    }
+  // Thème : toujours le principal à l'arrivée, rien n'est mémorisé
+  const btn = document.getElementById("bascule");
+  function appliquer(theme) {
+    const t = CONFIG.themes[theme] || {};
+    document.body.dataset.theme = theme;
+    document.getElementById("etiquette").textContent = t.etiquette || "";
+    document.getElementById("accroche").textContent = t.accroche || "";
+    document.querySelector('meta[name="theme-color"]').content = t.couleur || "#ffffff";
+    const fraise = theme === "fraise";
+    btn.setAttribute("aria-pressed", fraise ? "true" : "false");
+    btn.setAttribute("aria-label", fraise ? "Revenir au thème principal" : "Thème fraise");
+    btn.title = btn.getAttribute("aria-label");
   }
 
   btn.addEventListener("click", function () {
-    const suivant = document.body.dataset.parfum === "fraise" ? "vanille" : "fraise";
-    appliquer(suivant);
-    try { localStorage.setItem("parfum", suivant); } catch (e) {}
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      pepites();
+    const versFraise = document.body.dataset.theme !== "fraise";
+    appliquer(versFraise ? "fraise" : principal);
+    if (versFraise && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       nav.classList.remove("boing"); void nav.offsetWidth; nav.classList.add("boing");
     }
   });
 
-  appliquer(lireChoix());
+  appliquer(principal);
 })();
 </script>
 </body>
