@@ -25,27 +25,35 @@ const CONFIG = {
     tableau: {
       couleur: "#f4f2ed",                       // barre du navigateur sur mobile
       avatar: { initiales: "dd" },
-      etiquette: "build in public",
-      accroche: "Je crée des applis simples et utiles,\net je montre comment."
+      accroche: "Lorenzo, dev solo. Je crée des applis simples et utiles, et je montre comment."
     },
     fraise: {
       couleur: "#FF8FA6",
       avatar: { photo: "photos/fraise.jpg", alt: "Lorenzo, le dev doux" },
-      etiquette: "version fraise",
-      accroche: "Petites applis faites maison,\nservies avec douceur."
+      accroche: "Petites applis faites maison, servies avec douceur."
     }
   },
 
-  // Tes liens, dans l'ordre. Le premier avec phare: true est mis en avant (un seul).
-  // icone : 2-3 lettres (ex. "WB") ou "grille", "code", "mail".
+  // Section « Mes applis ». icone : 2-3 lettres. phare: true sur une seule.
   // url vide ("") → carte « bientôt » en pointillés.
-  liens: [
-    { titre: "White Board Training", description: "Ton carnet de muscu, gratuit et sans store", url: "https://wb.douxdev.fr?ref=liens", icone: "WB", phare: true },
-    { titre: "Mes applis",           description: "Tout ce que je construis",          url: "portfolio.html",                  icone: "grille" },
-    { titre: "GitHub",               description: "Le code, en public",                url: "https://github.com/lorenzo-237",  icone: "code" },
-    { titre: "Me contacter",         description: "Une idée d'appli, une question\u00a0?", url: "mailto:lorenzo.softdev@gmail.com", icone: "mail" },
-    { titre: "Prochaine appli",      description: "En cours de dev",                   url: "",                                icone: "?" }
-  ]
+  applis: [
+    { titre: "White Board Training", description: "Ton carnet de muscu · gratuit, sans store", url: "https://wb.douxdev.fr?ref=liens", icone: "WB", phare: true },
+    { titre: "Bientôt",              description: "La prochaine appli est en cuisine",        url: "" }
+  ],
+
+  // Section « Me suivre » (icone : "instagram" ou "tiktok")
+  reseaux: [
+    { titre: "Instagram", url: "https://www.instagram.com/le.douxdev", icone: "instagram" },
+    { titre: "TikTok",    url: "https://www.tiktok.com/@le.douxdev",   icone: "tiktok" }
+  ],
+
+  // Encadré de contact en bas
+  contact: {
+    titre: "Tu as une idée d'appli\u00a0?",
+    texte: "Écris-moi, je te dis comment la tester sans dépenser 1\u00a0€.",
+    bouton: "Me contacter",
+    url: "mailto:lorenzo.softdev@gmail.com"
+  }
 };
 /* ========================================================== */
 </script>
@@ -58,6 +66,7 @@ body[data-theme="tableau"] {
   --accent: #d62f2f;          /* rouge feutre : un seul mot souligné */
   --lien: #1f4fbf;            /* bleu feutre */
   --phare-fond: #1b1b1f; --phare-texte: #f4f2ed; --phare-ombre: #d62f2f;
+  --contact-fond: #1f4fbf; --contact-texte: #ffffff;
   --trait: 3px; --rayon: 20px; --ombre: 6px; --ombre-lien: 5px;
   --font-titre: "Space Grotesk", system-ui, sans-serif;
   --font-texte: Inter, system-ui, sans-serif;
@@ -71,6 +80,7 @@ body[data-theme="fraise"] {
   --accent: #FF8FA6;
   --lien: #c2185b;
   --phare-fond: #FF8FA6; --phare-texte: #4A2230; --phare-ombre: #4A2230;
+  --contact-fond: #4A2230; --contact-texte: #FFF1EE;
   --trait: 2px; --rayon: 18px; --ombre: 4px; --ombre-lien: 4px;
   --font-titre: "Fredoka", "Nunito", sans-serif;
   --font-texte: "Nunito", system-ui, sans-serif;
@@ -116,13 +126,11 @@ body[data-theme="fraise"] .bandeau { display: flex; }
 .bascule[aria-pressed="true"] .fruit { fill: var(--accent); }
 
 /* ---------- Page ---------- */
-main {
-  max-width: 480px; margin: 0 auto; padding: 56px 20px 40px;
-  display: flex; flex-direction: column; align-items: center; text-align: center;
-}
+main { max-width: 480px; margin: 0 auto; padding: 48px 20px 32px; }
+header { display: flex; flex-direction: column; align-items: center; text-align: center; }
 
 /* ---------- Avatar qui se retourne ---------- */
-.avatar { width: 112px; height: 112px; perspective: 600px; margin-bottom: 20px; }
+.avatar { width: 96px; height: 96px; perspective: 600px; margin-bottom: 16px; }
 .avatar-inner {
   position: relative; width: 100%; height: 100%;
   transform-style: preserve-3d; transition: transform .7s cubic-bezier(.5,1.5,.5,1);
@@ -131,31 +139,32 @@ body[data-theme="fraise"] .avatar-inner { transform: rotateY(180deg); }
 .face {
   position: absolute; inset: 0; border-radius: 50%; overflow: hidden;
   border: var(--trait) solid var(--encre); background: var(--carte);
-  box-shadow: var(--ombre) var(--ombre) 0 var(--encre);
   backface-visibility: hidden; -webkit-backface-visibility: hidden;
   display: flex; align-items: center; justify-content: center;
-  font: 700 46px/1 var(--font-titre); letter-spacing: -2px; color: var(--encre);
+  font: 700 38px/1 var(--font-titre); letter-spacing: -1.5px; color: var(--encre);
 }
+.face .mot { padding-bottom: 2px; }
 .face.dos { transform: rotateY(180deg); background: var(--accent); }
 .face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- Textes ---------- */
-.etiquette {
-  font: 400 20px/1 var(--font-feutre); color: var(--lien);
-  transform: rotate(-2deg); margin-bottom: 8px;
-}
 h1 {
-  margin: 0 0 10px; font: 700 36px/1.1 var(--font-titre);
+  margin: 0 0 10px; font: 700 34px/1.1 var(--font-titre);
   letter-spacing: var(--titre-espacement);
 }
-h1 .mot { background: linear-gradient(transparent 82%, var(--accent) 82%); }
-.accroche {
-  margin: 0; max-width: 34ch; font-size: 17px; line-height: 1.5;
-  color: var(--encre-douce); white-space: pre-line;
+.mot { background: linear-gradient(transparent 82%, var(--accent) 82%); }
+.accroche { margin: 0; max-width: 36ch; font-size: 16px; line-height: 1.5; color: var(--encre-douce); }
+
+/* ---------- Sections ---------- */
+section { margin-top: 32px; }
+h2 {
+  margin: 0 0 12px; font: 600 13px/1.4 var(--font-texte); letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--encre-douce);
 }
+.pile { display: flex; flex-direction: column; gap: 16px; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 
 /* ---------- Liens (composant LienCarte) ---------- */
-nav { width: 100%; display: flex; flex-direction: column; gap: 16px; margin-top: 32px; text-align: left; }
 .lien {
   display: flex; align-items: center; gap: 16px; min-height: 44px; padding: 16px 18px;
   background: var(--carte); color: var(--encre); text-decoration: none;
@@ -189,10 +198,27 @@ body[data-theme="fraise"] .phare .ic { background: var(--carte); }
 .boing .lien { animation: boing .5s ease both; }
 @keyframes boing { 30% { transform: scale(1.03,.95); } 60% { transform: scale(.98,1.02); } 100% { transform: none; } }
 
-footer {
-  margin-top: 40px; font: 600 12px/1.4 var(--font-texte); letter-spacing: 1.5px;
-  text-transform: uppercase; color: var(--encre-douce);
+/* ---------- Réseaux ---------- */
+.lien.reseau { gap: 10px; padding: 12px 14px; border-radius: 14px; font: 700 15px/1.2 var(--font-titre); }
+
+/* ---------- Contact ---------- */
+.contact {
+  margin-top: 32px; padding: 24px; border-radius: var(--rayon);
+  background: var(--contact-fond); color: var(--contact-texte);
+  transition: background-color .4s, color .4s;
 }
+.contact h2 { margin: 0 0 6px; font: 700 20px/1.2 var(--font-titre); letter-spacing: 0; text-transform: none; color: inherit; }
+.contact p { margin: 0 0 18px; font-size: 15px; line-height: 1.45; opacity: .9; }
+.bouton {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px;
+  border-radius: 999px; background: #ffffff; color: var(--contact-fond);
+  font: 700 15px/1 var(--font-titre); text-decoration: none;
+  transition: transform .15s ease;
+}
+.bouton:hover { transform: translateY(-2px); }
+.bouton:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
+
+footer { margin-top: 28px; text-align: center; font-size: 13px; color: var(--encre-douce); }
 footer a { color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -218,39 +244,60 @@ footer a { color: inherit; }
   </button>
 
   <main>
-    <div class="avatar">
-      <div class="avatar-inner">
-        <div class="face" data-face="principal"></div>
-        <div class="face dos" data-face="fraise"></div>
+    <header>
+      <div class="avatar">
+        <div class="avatar-inner">
+          <div class="face" data-face="principal"></div>
+          <div class="face dos" data-face="fraise"></div>
+        </div>
       </div>
-    </div>
+      <h1>le.<span class="mot">douxdev</span></h1>
+      <p class="accroche" id="accroche"></p>
+    </header>
 
-    <div class="etiquette" id="etiquette"></div>
-    <h1>le.<span class="mot">douxdev</span></h1>
-    <p class="accroche" id="accroche"></p>
+    <section aria-labelledby="t-applis">
+      <h2 id="t-applis">Mes applis</h2>
+      <div class="pile" id="applis"></div>
+    </section>
 
-    <nav id="liens" aria-label="Mes liens"></nav>
+    <section aria-labelledby="t-reseaux">
+      <h2 id="t-reseaux">Me suivre</h2>
+      <div class="duo" id="reseaux"></div>
+    </section>
 
-    <footer>Fait main, en solo · <a href="https://douxdev.fr">douxdev.fr</a></footer>
+    <aside class="contact" id="contact"></aside>
+
+    <footer><a href="https://douxdev.fr">douxdev.fr</a> · fait à la main par Lorenzo</footer>
   </main>
 
 <script>
 (function () {
   const principal = CONFIG.themeParDefaut;
   const ICONES = {
-    grille: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>',
-    code:   '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/>',
-    mail:   '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>'
+    instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>',
+    tiktok:    '<path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5M14 4c.5 2.5 2.2 4 5 4.2"/>'
   };
   const svg = function (chemins, taille) {
     return '<svg width="' + taille + '" height="' + taille + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + chemins + '</svg>';
   };
+  const FLECHE = '<span class="fleche">' + svg('<path d="M7 17L17 7M9 7h8v8"/>', 18) + "</span>";
+  function lien(url, classe) {
+    const el = document.createElement(url ? "a" : "div");
+    el.className = "lien " + classe;
+    if (url) {
+      el.href = url;
+      if (/^https?:/.test(url)) { el.target = "_blank"; el.rel = "noopener"; }
+    }
+    return el;
+  }
 
-  // Avatars : face avant = thème principal, dos = fraise
+  // Avatars : face avant = thème principal (initiales soulignées), dos = fraise
   [["principal", CONFIG.themes[principal]], ["fraise", CONFIG.themes.fraise]].forEach(function (paire) {
     const face = document.querySelector('[data-face="' + paire[0] + '"]');
     const a = (paire[1] && paire[1].avatar) || {};
-    face.textContent = a.initiales || "dd";
+    const ini = document.createElement("span");
+    ini.className = "mot"; ini.textContent = a.initiales || "dd";
+    face.appendChild(ini);
     if (a.photo) {
       const img = new Image();
       img.alt = a.alt || "";
@@ -260,35 +307,44 @@ footer a { color: inherit; }
     }
   });
 
-  // Liens
-  const nav = document.getElementById("liens");
-  CONFIG.liens.forEach(function (l) {
-    const el = document.createElement(l.url ? "a" : "div");
-    el.className = "lien" + (l.url ? "" : " bientot") + (l.phare ? " phare" : "");
-    if (l.url) {
-      el.href = l.url;
-      if (/^https?:/.test(l.url)) { el.target = "_blank"; el.rel = "noopener"; }
-    }
+  // Mes applis
+  const applis = document.getElementById("applis");
+  CONFIG.applis.forEach(function (l) {
+    const el = lien(l.url, (l.url ? "" : "bientot") + (l.phare ? " phare" : ""));
     const ic = document.createElement("span");
-    ic.className = "ic";
-    if (ICONES[l.icone]) ic.innerHTML = svg(ICONES[l.icone], 24);
-    else ic.textContent = l.icone || l.titre.slice(0, 2);
+    ic.className = "ic"; ic.textContent = l.icone || "";
     const textes = document.createElement("span");
     textes.className = "textes";
     const t = document.createElement("strong"); t.textContent = l.titre;
     const d = document.createElement("span");   d.textContent = l.description;
     textes.append(t, d);
     el.append(ic, textes);
-    if (l.url) el.insertAdjacentHTML("beforeend", '<span class="fleche">' + svg('<path d="M7 17L17 7M9 7h8v8"/>', 20) + "</span>");
-    nav.appendChild(el);
+    if (l.url) el.insertAdjacentHTML("beforeend", FLECHE);
+    applis.appendChild(el);
   });
+
+  // Me suivre
+  const reseaux = document.getElementById("reseaux");
+  CONFIG.reseaux.forEach(function (r) {
+    const el = lien(r.url, "reseau");
+    el.innerHTML = svg(ICONES[r.icone] || "", 20);
+    el.append(r.titre);
+    reseaux.appendChild(el);
+  });
+
+  // Contact
+  const c = CONFIG.contact, boite = document.getElementById("contact");
+  const ct = document.createElement("h2"); ct.textContent = c.titre;
+  const cp = document.createElement("p");  cp.textContent = c.texte;
+  const cb = document.createElement("a");  cb.className = "bouton"; cb.href = c.url; cb.textContent = c.bouton;
+  boite.append(ct, cp, cb);
+  const nav = document.querySelector("main");   // cible du « boing »
 
   // Thème : toujours le principal à l'arrivée, rien n'est mémorisé
   const btn = document.getElementById("bascule");
   function appliquer(theme) {
     const t = CONFIG.themes[theme] || {};
     document.body.dataset.theme = theme;
-    document.getElementById("etiquette").textContent = t.etiquette || "";
     document.getElementById("accroche").textContent = t.accroche || "";
     document.querySelector('meta[name="theme-color"]').content = t.couleur || "#ffffff";
     const fraise = theme === "fraise";
