@@ -15,7 +15,7 @@ The portfolio lists the author's small web apps as "ice-cream flavours" (e.g. Wh
 
 Open `index.html` directly in a browser, or serve the folder (e.g. `npx serve .` / `python -m http.server`). The only external resource is Google Fonts (Space Grotesk + Inter + Permanent Marker, plus Fredoka + Nunito for the fraise theme, for `index.html`, Archivo Black + Space Mono for `portfolio.html`).
 
-Deploy: the server (Caddy) serves `/var/www/douxdev`; upload `index.html`, `portfolio.html` and the `photos/` folder there.
+Deploy: the server (Caddy) serves `/var/www/douxdev`; upload `index.html`, `portfolio.html`, `favicon.ico`, `favicon.svg`, `apple-touch-icon.png` and the `photos/` folder there.
 
 ## index.html (liens)
 
